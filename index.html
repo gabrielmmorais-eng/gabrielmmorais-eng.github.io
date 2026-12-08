@@ -23,31 +23,52 @@ img{display:block;max-width:100%}
 button{font-family:Montserrat,system-ui,sans-serif}
 button:focus-visible{outline:3px solid #8C6A2E;outline-offset:2px}
 .row:hover{background:#F2F3F5}
-@media (max-width:820px){.side-contact{display:none !important}}
+[id]{scroll-margin-top:96px}
+@keyframes menuEntra{from{transform:translateX(100%)}to{transform:none}}
+@keyframes fundoEntra{from{opacity:0}to{opacity:1}}
+.menu-lateral{animation:menuEntra .22s ease-out}
+.menu-fundo{animation:fundoEntra .22s ease-out}
+@media (prefers-reduced-motion:reduce){.menu-lateral,.menu-fundo{animation:none}}
 </style>
 <style>[hidden]{display:none !important}html{scroll-behavior:smooth}</style>
 </head>
 <body>
-<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F7F7F8">
+<div style="min-height: 100vh; background: #F7F7F8">
 
-<aside style="flex: 1 1 240px; background: #2A2E35; color: #ffffff; padding: 28px 20px; display: flex; flex-direction: column; gap: 28px">
+<header style="position: sticky; top: 0; z-index: 20; background: #2A2E35; color: #ffffff; box-shadow: 0 1px 0 rgba(0,0,0,0.25)">
+<div style="box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 14px clamp(16px, 3vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="min-width: 0">
+<span style="display: block; font-size: 19px; font-weight: 700; line-height: 1.15">Gabriel Magalhães Morais</span>
+<span style="display: block; margin-top: 3px; font-size: 13px; opacity: 0.8">Engenharia de Produção · UFC · <span data-secao>Visão geral</span></span>
+</div>
+<button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-principal" style="flex: none; min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border: 0; cursor: pointer; font-size: 15px; font-weight: 700; color: #121417; background: #D4B07A"><span data-menu-icone aria-hidden="true" style="font-size: 18px; line-height: 1; width: 18px; text-align: center">☰</span><span data-menu-texto>Menu</span></button>
+</div>
+</header>
+
+<div data-menu hidden>
+<div class="menu-fundo" data-menu-close aria-hidden="true" style="position: fixed; inset: 0; z-index: 30; background: rgba(18,20,23,0.45)"></div>
+<aside id="menu-principal" class="menu-lateral" aria-label="Menu" style="position: fixed; top: 0; right: 0; bottom: 0; z-index: 31; box-sizing: border-box; width: min(320px, 86vw); overflow-y: auto; background: #2A2E35; color: #ffffff; padding: 14px 20px 28px; display: flex; flex-direction: column; gap: 28px; box-shadow: -8px 0 24px rgba(0,0,0,0.25)">
+<div style="display: flex; justify-content: flex-end">
+<button type="button" data-menu-close aria-expanded="true" aria-controls="menu-principal" style="min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border: 0; cursor: pointer; font-size: 15px; font-weight: 700; color: #121417; background: #D4B07A"><span aria-hidden="true" style="font-size: 18px; line-height: 1; width: 18px; text-align: center">✕</span>Fechar</button>
+</div>
 <div>
-<span style="display: block; font-size: 22px; font-weight: 700; line-height: 1.15">Gabriel Magalhães Morais</span>
+<span style="display: block; font-size: 20px; font-weight: 700; line-height: 1.15">Gabriel Magalhães Morais</span>
 <span style="display: block; margin-top: 6px; font-size: 14px; opacity: 0.8">Engenharia de Produção · UFC</span>
 </div>
-<nav aria-label="Seções do portfólio" style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" data-nav="visao-geral" style="flex: 1 1 170px; min-height: 44px; text-align: left; padding: 10px 14px; border: 0; cursor: pointer; font-size: 15px; font-weight: 600; color: #ffffff; background: rgba(255,255,255,0.08)">Visão geral</button>
-<button type="button" data-nav="projetos" style="flex: 1 1 170px; min-height: 44px; text-align: left; padding: 10px 14px; border: 0; cursor: pointer; font-size: 15px; font-weight: 600; color: #ffffff; background: rgba(255,255,255,0.08)">Projetos</button>
-<button type="button" data-nav="perfil" style="flex: 1 1 170px; min-height: 44px; text-align: left; padding: 10px 14px; border: 0; cursor: pointer; font-size: 15px; font-weight: 600; color: #ffffff; background: rgba(255,255,255,0.08)">Perfil</button>
+<nav aria-label="Seções do portfólio" style="display: flex; flex-direction: column; gap: 8px">
+<button type="button" data-nav="visao-geral" style="min-height: 44px; text-align: left; padding: 10px 14px; border: 0; cursor: pointer; font-size: 15px; font-weight: 600; color: #ffffff; background: rgba(255,255,255,0.08)">Visão geral</button>
+<button type="button" data-nav="projetos" style="min-height: 44px; text-align: left; padding: 10px 14px; border: 0; cursor: pointer; font-size: 15px; font-weight: 600; color: #ffffff; background: rgba(255,255,255,0.08)">Projetos</button>
+<button type="button" data-nav="perfil" style="min-height: 44px; text-align: left; padding: 10px 14px; border: 0; cursor: pointer; font-size: 15px; font-weight: 600; color: #ffffff; background: rgba(255,255,255,0.08)">Perfil</button>
 </nav>
-<div class="side-contact" style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px">
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px">
 <span style="font-weight: 600">Contato</span>
 <span style="overflow-wrap: anywhere">gm283027@gmail.com</span>
 <a href="https://www.linkedin.com/in/gabriel-magalh%C3%A3es-443759366" style="color: #ffffff; text-decoration: underline">Perfil no LinkedIn</a>
 </div>
 </aside>
+</div>
 
-<div style="flex: 999 1 560px; min-width: 0">
+<div style="max-width: 1180px; margin: 0 auto">
 
 <div data-view="visao-geral">
 <section style="padding: 32px clamp(16px, 3vw, 40px) 48px; max-width: 1180px">
@@ -430,7 +451,18 @@ button:focus-visible{outline:3px solid #8C6A2E;outline-offset:2px}
   var D = "#D4B07A";
   var views = ["visao-geral", "projetos", "perfil"];
   var filtro = "todos";
+  var nomes = { "visao-geral": "Visão geral", "projetos": "Projetos", "perfil": "Perfil" };
+  function setMenu(open) {
+    var m = document.querySelector("[data-menu]"), t = document.querySelector("[data-menu-toggle]");
+    if (!m || !t) return;
+    m.hidden = !open;
+    if (open) { var f = m.querySelector("[data-menu-close]:not(.menu-fundo)"); if (f) f.focus(); }
+    t.setAttribute("aria-expanded", open ? "true" : "false");
+    t.querySelector("[data-menu-texto]").textContent = open ? "Fechar" : "Menu";
+    t.querySelector("[data-menu-icone]").textContent = open ? "\u2715" : "\u2630";
+  }
   function showView(v) {
+    var sec = document.querySelector("[data-secao]"); if (sec) sec.textContent = nomes[v];
     views.forEach(function (x) {
       var el = document.querySelector('[data-view="' + x + '"]');
       if (el) el.hidden = x !== v;
@@ -461,6 +493,7 @@ button:focus-visible{outline:3px solid #8C6A2E;outline-offset:2px}
     if (r) r.textContent = f === "todos" ? "Mostrando os 4 projetos." : "Mostrando " + n + " de 4 projetos em " + f + ".";
   }
   function go(view, anchor) {
+    setMenu(false);
     showView(view);
     if (history.replaceState) history.replaceState(null, "", "#" + (anchor || view));
     setTimeout(function () {
@@ -469,6 +502,9 @@ button:focus-visible{outline:3px solid #8C6A2E;outline-offset:2px}
     }, 30);
   }
   document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-menu-toggle]");
+    if (t) { setMenu(t.getAttribute("aria-expanded") !== "true"); return; }
+    if (e.target.closest("[data-menu-close]")) { setMenu(false); var tg = document.querySelector("[data-menu-toggle]"); if (tg) tg.focus(); return; }
     var b = e.target.closest("[data-nav],[data-go],[data-go-view],[data-filter],[data-filter-go],[data-idx]");
     if (!b) return;
     if (b.hasAttribute("data-idx")) { e.preventDefault(); go("projetos", b.getAttribute("data-idx")); return; }
@@ -484,6 +520,7 @@ button:focus-visible{outline:3px solid #8C6A2E;outline-offset:2px}
     else if (views.indexOf(h) >= 0) go(h);
     else showView("visao-geral");
   }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
   setFilter("todos");
   fromHash();
   window.addEventListener("hashchange", fromHash);
